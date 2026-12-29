@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps: 
       - name: Checkout code
-        uses: actions/checkout@v4\
+        uses: actions/checkout@v4
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with: 
@@ -30,7 +30,7 @@ jobs:
       - name: trigger n8n webhook
         run: | 
           curl -X POST "${{ secrets.N8N_WEBHOOK_URL}}" \
-          -H "Content-Type: application/json" \ 
+          -H "Content-Type: application/json" \
           -H "x-webhook-secret: ${{ secrets.N8N_WEBHOOK_SECRET }}" \
           -d '{
             "run_id": "${{ github.run_id }}",
@@ -40,5 +40,5 @@ jobs:
             "actor": "${{ github.actor }}"
           }'
 
-          
+
           
